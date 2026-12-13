@@ -150,7 +150,7 @@ export function crearVistas(negocio) {
       ${RAMITA}
       <p class="logo">${negocio.nombreNegocio}</p>
       <p>Un momento para vos.</p>
-      <p class="pie-chico">© ${new Date().getFullYear()} ${negocio.nombreNegocio} · <a href="/ingresar">Administración</a></p>
+      <p class="pie-chico">© ${new Date().getFullYear()} ${negocio.nombreNegocio}</p>
     </footer>
     <nav class="nav-inferior" aria-label="Principal">
       <a href="/" ${activa === 'inicio' ? html`aria-current="page"` : ''}>${ICONOS.inicio}<span>Inicio</span></a>
@@ -304,7 +304,6 @@ export function crearVistas(negocio) {
         <h2 class="titulo">Contacto</h2>
         ${RAMITA}
         ${contacto()}
-        <a class="boton" href="/reservar">Reservar turno</a>
       </section>`,
         'inicio',
       ),
@@ -599,7 +598,6 @@ export function crearVistas(negocio) {
               <div><dt>Total estimado</dt><dd>${totalPrecio(r.servicios)}</dd></div>
               ${r.observaciones ? html`<div><dt>Observaciones</dt><dd>${r.observaciones}</dd></div>` : ''}
               <div><dt>Pago</dt><dd>Sin seña (se abona en el estudio)</dd></div>
-              <div><dt>Enlace de la clienta</dt><dd><a href="/turno/${r.codigo}" target="_blank">Ver confirmación</a></dd></div>
             </dl>
             ${r.estado === 'pendiente' ? accionesPendiente(r, `/admin/reservas/${r.id}?guardado`) : ''}
             ${r.estado === 'confirmado'

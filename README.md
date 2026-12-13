@@ -20,7 +20,7 @@ Todo lo que hay que respaldar está en `datos/` (base `estudio.db` e imágenes s
 - **Turnos pendientes**: la reserva nace **pendiente** y bloquea el horario. La clienta la confirma por WhatsApp (botón con mensaje armado al número de Ajustes) y la administradora, desde el panel, la **confirma** o **libera el horario**.
 - **Disponibilidad**: solo existen los horarios que publica la administradora, día por día. Un turno ocupa solo la hora elegida (la duración es estimada). Los días bloqueados ocultan sus horarios sin borrarlos.
 - **Reglas**: no se reservan fechas u horas pasadas ni una hora que ya tiene un turno activo (pendiente, confirmado o finalizado); la verificación y el alta van en una misma transacción. No se puede borrar un horario ni bloquear un día que tenga turnos activos.
-- **Pagos**: no hay cobro. La tabla `reservas` ya tiene `pago_estado` (`sin_pago`) y `sena` para sumar señas más adelante.
+- **Pagos**: no hay cobro; se abona en el estudio (ver deuda técnica: seña).
 
 ## Google Calendar (opcional)
 
@@ -39,3 +39,5 @@ Mejoras que no afectan el funcionamiento principal. En el código, buscar los co
 - **Ingreso de clientas sin verificación**: alcanza con nombre y teléfono; alguien que sepa un teléfono puede reservar a nombre de otra. Si hiciera falta, verificar el teléfono con un código.
 - **Seguridad del panel**: sin límite de intentos de ingreso y sin cambio de clave desde el panel (hoy se crea otra usuaria con `npm run usuario`).
 - **Hora de cierre**: no se controla que un servicio largo termine antes de que cierre el estudio.
+- **Elegir profesional**: en el estudio atiende más de una persona. Mejora: cargar las profesionales (y qué servicios hace cada una), que la clienta elija con quién quiere el turno y que cada profesional tenga sus propios horarios y su agenda. La disponibilidad pasaría a ser por profesional en lugar de una sola para todo el estudio.
+- **Pago de la seña**: hoy la reserva no cobra nada. Mejora: pedir una seña al reservar (por ejemplo con Mercado Pago) y confirmar el turno cuando se acredita el pago. La tabla `reservas` ya tiene las columnas `pago_estado` (hoy siempre `sin_pago`) y `sena` para esto.

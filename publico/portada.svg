@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520">
+<defs><linearGradient id="arco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e0df"/><stop offset="1" stop-color="#ead8cb"/></linearGradient></defs>
+<path d="M90 500V230a170 170 0 0 1 340 0v270Z" fill="url(#arco)"/>
+<circle cx="404" cy="120" r="46" fill="#f6e7e4"/>
+<g fill="none" stroke="#a5717b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<!-- rama con flores -->
+<path d="M178 470c-10-90 0-170 40-250"/>
+<path d="M190 380c-30-6-48-26-52-54 28 4 46 24 52 54Z" fill="#efe3d8"/><path d="M196 320c26-10 36-32 34-58-24 10-36 30-34 58Z" fill="#efe3d8"/>
+<g transform="translate(218 196)"><g fill="#f3d3d4"><ellipse cy="-20" rx="13" ry="22"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(72)"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(144)"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(216)"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(288)"/></g><circle r="8" fill="#fbf6f3"/></g>
+<g transform="translate(150 300) scale(.6)"><g fill="#f6e1df"><ellipse cy="-20" rx="13" ry="22"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(72)"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(144)"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(216)"/><ellipse cy="-20" rx="13" ry="22" transform="rotate(288)"/></g><circle r="8" fill="#fbf6f3"/></g>
+<path d="M184 420c-12 2-22-4-26-14"/>
+<!-- esmalte -->
+<rect x="280" y="352" width="78" height="112" rx="22" fill="#e4b8bb"/><rect x="300" y="326" width="38" height="26" rx="6" fill="#fbf6f3"/><path d="M308 326v-58a11 11 0 0 1 22 0v58" fill="#fbf6f3"/>
+<path d="M294 382c14 8 34 8 50 0" stroke="#fbf6f3"/>
+<!-- frasco de crema -->
+<rect x="364" y="418" width="66" height="46" rx="14" fill="#fbf6f3"/><rect x="360" y="402" width="74" height="20" rx="8" fill="#ead8cb"/>
+<!-- destellos -->
+<path d="M120 150c2 8 6 12 14 14-8 2-12 6-14 14-2-8-6-12-14-14 8-2 12-6 14-14Z" fill="#fbf6f3"/>
+<path d="M380 250c1.5 6 4.5 9 10.5 10.5-6 1.5-9 4.5-10.5 10.5-1.5-6-4.5-9-10.5-10.5 6-1.5 9-4.5 10.5-10.5Z" fill="#fbf6f3"/>
+</g>
+<path d="M60 500h400" stroke="#e3cfc4" stroke-width="2"/>
+</svg>

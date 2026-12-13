@@ -1,0 +1,17 @@
+{
+  "name": "malva-estudio",
+  "version": "0.1.0",
+  "description": "Reserva de turnos para un estudio de belleza, con panel de administración y sincronización con Google Calendar.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.js",
+    "dev": "node --watch --env-file-if-exists=.env src/main.js",
+    "demo": "node --env-file-if-exists=.env demo/cargar.js",
+    "usuario": "node --env-file-if-exists=.env src/crear-usuario.js",
+    "test": "node --test"
+  }
+}

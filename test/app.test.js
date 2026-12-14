@@ -58,9 +58,8 @@ describe('aplicación', () => {
     rmSync(carpeta, { recursive: true, force: true });
   });
 
-  it('elegir servicio, fecha y horario no pide entrar; confirmar sí, y vuelve al mismo paso', async () => {
-    assert.equal((await pedir(`/reservar/horario?s=${manos}&fecha=${manana}`)).status, 200);
-    const ruta = `/reservar/datos?s=${manos}&fecha=${manana}&hora=10:00`;
+  it('para reservar pide entrar con nombre y teléfono, y vuelve al mismo paso', async () => {
+    const ruta = `/reservar/horario?s=${manos}&fecha=${manana}`;
     assert.equal((await pedir(ruta)).headers.get('location'), `/entrar?volver=${encodeURIComponent(ruta)}`);
     assert.equal((await reservar({})).headers.get('location'), '/entrar?volver=%2Freservar');
     assert.equal((await enviar('/entrar', { nombre: 'Ana', telefono: 'abc' })).status, 400);

@@ -614,9 +614,10 @@ export function crearApp({ datos, google, carpetaSubidas, secreto, produccion = 
     const url = new URL(req.url, 'http://local');
     const usuario = datos.usuario(sesion.usuarioId(req.headers.cookie));
     if (url.pathname.startsWith('/admin') && !usuario) return redirigir('/ingresar');
-    // Para reservar hay que entrar con nombre y teléfono; después se vuelve al mismo paso.
+    // Servicios, fecha y horario se eligen sin sesión; para confirmar la reserva hay que entrar con nombre y teléfono.
     const clienta = datos.clienta(sesionClienta.usuarioId(req.headers.cookie));
-    if (/^\/reservar(\/|$)/.test(url.pathname) && !clienta)
+    const pideClienta = url.pathname === '/reservar/datos' || (url.pathname === '/reservar' && req.method === 'POST');
+    if (pideClienta && !clienta)
       return redirigir(`/entrar?volver=${encodeURIComponent(req.method === 'GET' ? url.pathname + url.search : '/reservar')}`);
     for (const [metodo, patron, manejar] of rutas) {
       const coincidencia = req.method === metodo && url.pathname.match(patron);

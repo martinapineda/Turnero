@@ -82,6 +82,6 @@ reservar('Agustina Díaz', '1101234567', ['Belleza de pies', 'Manicura'], d2, '1
 const d3 = proximoDia(sumarDias(d2, 2));
 reservar('Lucía Fernández', '1145678901', ['Capping'], d3, '10:00', { estado: 'confirmado' });
 
-datos.guardarAjustes({ whatsapp: '12345678', instagram: 'https://instagram.com/cuentafalsa', email: 'example@gmail.com', direccion: 'Calle falsa, 123' });
+datos.guardarAjustes({ whatsapp: '5493385469730', instagram: 'https://instagram.com/cuentafalsa', email: 'example@gmail.com', direccion: 'Calle falsa, 123' });
 if (!datos.hayAdmin()) datos.crearUsuario({ email: 'admin@malva.com', nombre: 'Sofía', claveHash: hashClave('malva2026') });
 console.log('Demo cargada. Panel: /ingresar con admin@malva.com / malva2026 (cambiala antes de publicar).');

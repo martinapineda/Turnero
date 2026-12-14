@@ -68,6 +68,18 @@ describe('aplicación', () => {
     await entrar('Ana Pérez', '11 4567-8901');
   });
 
+  it('la sesión de la clienta vale en otra instancia con su propia base (Vercel)', async () => {
+    const otra = crearApp({ datos: crearDatos(':memory:'), google: crearGoogle({ datos }), carpetaSubidas: carpeta, secreto: 'x'.repeat(32), nombreNegocio: 'Prueba' }).listen(0);
+    await new Promise((listo) => otra.once('listening', listo));
+    try {
+      const respuesta = await fetch(`http://localhost:${otra.address().port}/reservar/datos?s=${manos}&fecha=${manana}&hora=10:00`, { redirect: 'manual', headers: { cookie: clienta } });
+      assert.equal(respuesta.status, 303); // la otra base no tiene el servicio: vuelve a elegir, pero no pide entrar
+      assert.doesNotMatch(respuesta.headers.get('location'), /entrar/);
+    } finally {
+      otra.close();
+    }
+  });
+
   it('muestra las páginas públicas', async () => {
     for (const ruta of ['/', '/servicios', `/servicios/${manos}`, '/reservar', `/reservar/fecha?s=${manos}`, `/reservar/horario?s=${manos}&fecha=${manana}`, `/reservar/datos?s=${manos}&fecha=${manana}&hora=10:00`]) {
       assert.equal((await pedir(ruta)).status, 200, ruta);

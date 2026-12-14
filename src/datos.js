@@ -225,7 +225,6 @@ export function crearDatos(ruta) {
     desbloquear: (fecha) => bd.prepare('DELETE FROM bloqueos WHERE fecha = ?').run(fecha),
 
     // Reservas
-    clienta: (id) => (id ? bd.prepare('SELECT * FROM clientas WHERE id = ?').get(id) : undefined),
     guardarClienta,
     reserva,
     reservaPorCodigo: (codigo) => conServicios(bd.prepare(`${RESERVAS} WHERE r.codigo = ?`).get(codigo)),

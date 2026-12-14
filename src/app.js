@@ -50,6 +50,16 @@ async function leerFormulario(req) {
 const pagina = (cuerpo, estado = 200) => ({ estado, tipo: 'text/html; charset=utf-8', cuerpo });
 const redirigir = (ubicacion, cabeceras = {}) => ({ estado: 303, cabeceras: { Location: ubicacion, ...cabeceras } });
 
+// Nombre y teléfono guardados en la cookie de la clienta; null si es una cookie vieja (con id) o rota.
+function leerClientaCookie(id) {
+  try {
+    const { nombre, telefono } = JSON.parse(Buffer.from(id ?? '', 'base64url').toString());
+    return typeof nombre === 'string' && typeof telefono === 'string' ? { nombre, telefono } : null;
+  } catch {
+    return null;
+  }
+}
+
 // Datos de una clienta: se validan acá porque vienen de un formulario público.
 export function leerClienta(form) {
   const valores = { nombre: texto(form, 'nombre').replace(/\s+/g, ' '), telefono: texto(form, 'telefono'), observaciones: texto(form, 'observaciones') };
@@ -340,7 +350,9 @@ export function crearApp({ datos, google, carpetaSubidas, secreto, produccion = 
         const volver = volverA(texto(form, 'volver'));
         const { valores, telefono, error } = leerClienta(form);
         if (error) return pagina(vistas.entrar({ volver, valores, error }), 400);
-        const id = datos.guardarClienta(valores.nombre, telefono);
+        datos.guardarClienta(valores.nombre, telefono);
+        // La cookie lleva nombre y teléfono (firmados), no el id: en Vercel cada instancia tiene su propia base.
+        const id = Buffer.from(JSON.stringify({ nombre: valores.nombre, telefono })).toString('base64url');
         return redirigir(volver, { 'Set-Cookie': cookieClienta(sesionClienta.crearToken(id), DURACION_CLIENTA_MS / 1000) });
       },
     ],
@@ -615,7 +627,7 @@ export function crearApp({ datos, google, carpetaSubidas, secreto, produccion = 
     const usuario = datos.usuario(sesion.usuarioId(req.headers.cookie));
     if (url.pathname.startsWith('/admin') && !usuario) return redirigir('/ingresar');
     // Para reservar hay que entrar con nombre y teléfono; después se vuelve al mismo paso.
-    const clienta = datos.clienta(sesionClienta.usuarioId(req.headers.cookie));
+    const clienta = leerClientaCookie(sesionClienta.valor(req.headers.cookie));
     if (/^\/reservar(\/|$)/.test(url.pathname) && !clienta)
       return redirigir(`/entrar?volver=${encodeURIComponent(req.method === 'GET' ? url.pathname + url.search : '/reservar')}`);
     for (const [metodo, patron, manejar] of rutas) {

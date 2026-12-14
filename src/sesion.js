@@ -17,7 +17,7 @@ export function claveCorrecta(clave, guardado = HASH_RELLENO) {
   return timingSafeEqual(intento, Buffer.from(hash, 'hex'));
 }
 
-// La cookie lleva "id.expira.firma". El nombre de la cookie entra en la firma: un token de clienta
+// La cookie lleva "id.expira.firma"; id es cualquier texto sin puntos. El nombre de la cookie entra en la firma: un token de clienta
 // no sirve como sesión de administradora aunque los ids coincidan.
 // shortcut: sin límite de intentos de ingreso; agregarlo si el sitio queda expuesto a mucho tráfico.
 export function crearSesion(secreto, nombre = 'sesion', duracion = DURACION_SESION_MS) {
@@ -29,8 +29,8 @@ export function crearSesion(secreto, nombre = 'sesion', duracion = DURACION_SESI
       return `${datos}.${firmar(datos).toString('hex')}`;
     },
 
-    // Devuelve el id del usuario de la cookie, o null si falta, está vencida o la firma no coincide.
-    usuarioId(cookies = '', ahora = Date.now()) {
+    // Devuelve el id de la cookie (texto), o null si falta, está vencida o la firma no coincide.
+    valor(cookies = '', ahora = Date.now()) {
       const token = cookies
         .split(';')
         .map((cookie) => cookie.trim())
@@ -39,7 +39,12 @@ export function crearSesion(secreto, nombre = 'sesion', duracion = DURACION_SESI
       const [id, expira, firma] = (token ?? '').split('.');
       if (!id || !expira || !/^[0-9a-f]{64}$/.test(firma ?? '')) return null;
       const valida = timingSafeEqual(firmar(`${id}.${expira}`), Buffer.from(firma, 'hex')) && Number(expira) > ahora;
-      return valida ? Number(id) : null;
+      return valida ? id : null;
+    },
+
+    usuarioId(cookies, ahora) {
+      const id = this.valor(cookies, ahora);
+      return id === null ? null : Number(id);
     },
   };
 }
